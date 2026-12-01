@@ -1,6 +1,6 @@
 {
   "name": "red5pro-skills",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Install Red5's AI skills (red5pro, red5-cloud-pubnub, red5-start-server, red5-log-triage, red5-create-plugin) into Claude Code, Codex, and other skill-aware AI coding tools with one command.",
   "author": "Red5 Pro Inc.",
   "type": "module",
