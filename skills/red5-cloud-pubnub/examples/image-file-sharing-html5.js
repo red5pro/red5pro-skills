@@ -4,9 +4,8 @@
 // (ConferenceClient.ts) and production usage in the TrueTime Meetings app's
 // useChat.ts. High confidence.
 //
-// Conceptually replaces whatever your Agora integration currently uses to
-// send/receive image or file attachments in a channel — confirm your
-// current Agora method names against Agora's own docs; not asserted here.
+// Demonstrates sending and receiving image/file attachments
+// using Red5 Cloud's built-in PubNub integration.
 //
 // The Conference SDK wraps PubNub's File Sharing API directly, so uploading
 // and broadcasting an attachment is a two-call flow: upload the file(s),

@@ -13,10 +13,8 @@
 // This file reflects the verified source, not the (currently inaccurate)
 // published docs.
 //
-// Conceptually replaces whatever your Agora integration currently uses to
-// send/receive text messages in a channel (Agora's RTM or Chat product) —
-// confirm your current Agora method names against Agora's own docs; not
-// asserted here.
+// Demonstrates sending and receiving chat messages using
+// Red5 Cloud's built-in PubNub integration.
 
 import Foundation
 import Red5WebRTCKit
