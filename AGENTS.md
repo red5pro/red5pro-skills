@@ -6,6 +6,7 @@ Multiple skills live side by side under `skills/`:
 
 - **`red5pro`** — the primary technical reference skill; every claim traces back to an actual page at [red5.net/docs](https://www.red5.net/docs/) (see Source-of-Truth rule below).
 - **`red5-cloud-pubnub`** — a narrower skill covering Red5 Cloud's built-in PubNub integration (chat/presence/image-file-sharing, with copy-pasteable HTML5/iOS/Android code), plus positioning-flavored Agora → Red5 Cloud + PubNub migration guidance for the PubNub campaign. Its Red5-side claims link into `red5pro`'s references rather than duplicating them; its Agora-side claims are explicitly *not* verified against Agora's own docs (no Agora source is available in this repo) and are flagged as such in that skill's Guardrails — hold new skills of this kind to the same "trace every claim to a source, or say you can't" bar even when part of the topic is competitive positioning rather than pure technical reference.
+- **`red5-start-server`**, **`red5-log-triage`**, **`red5-create-plugin`** — task-oriented skills that bundle runnable scripts (Bash/Python) rather than docs-derived reference content: start the latest `red5pro/server` Docker container, triage a `red5.log`, and scaffold/build a Red5 or Red5 Pro plugin. Merged from [Red5/skills](https://github.com/Red5/skills). Their source of truth is stated in each skill's `metadata.source` — not red5.net/docs — and `red5-log-triage` flags its "inferred" patterns as such. All three are for **self-hosted** Red5 / Red5 Pro: Red5 Cloud users cannot install custom plugins or reach the instance to start/stop it, and only Growth/Enterprise Cloud plans get logs (via Grafana). Each skill's Guardrails section draws that boundary; those Cloud limits come from Red5 (as of December 2026), not from red5.net/docs, so re-check them when Cloud plans change.
 
 ## Repository Structure
 
@@ -25,11 +26,20 @@ skills/
 │       ├── cloud/                  # Red5 Cloud PaaS
 │       ├── sdks/                   # Web, Android, iOS, Conference, Backend (Node/Java/Go), Core (native)
 │       └── api/                    # REST API surface index
-└── red5-cloud-pubnub/               # Red5 Cloud + PubNub setup skill, plus Agora migration/positioning
-    ├── SKILL.md
-    ├── examples/                   # Copy-pasteable chat/presence/file-sharing code: HTML5, iOS, Android
-    └── references/
-        └── migration-guide.md      # Agora concept mapping + migration checklist; links into red5pro/ rather than duplicating it
+├── red5-cloud-pubnub/               # Red5 Cloud + PubNub setup skill, plus Agora migration/positioning
+│   ├── SKILL.md
+│   ├── examples/                   # Copy-pasteable chat/presence/file-sharing code: HTML5, iOS, Android
+│   └── references/
+│       └── migration-guide.md      # Agora concept mapping + migration checklist; links into red5pro/ rather than duplicating it
+├── red5-start-server/              # Pull the latest red5pro/server Docker image and start a container
+│   └── scripts/start-red5-server.sh
+├── red5-log-triage/                # Summarize a red5.log into ranked findings + next steps
+│   ├── scripts/triage.py
+│   └── references/knowledge.json   # Known log patterns; extend this to teach it new ones
+└── red5-create-plugin/             # Scaffold, build and deploy a Red5 or Red5 Pro server plugin
+    ├── scripts/scaffold.py
+    ├── assets/                     # Maven/Java templates (pro/, red5/)
+    └── references/                 # Red5 vs Red5 Pro plugin differences, per-type guides
 tests/
 └── eval-cases.md                   # Prompt → expected route eval cases, one per topic area
 ```

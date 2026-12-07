@@ -207,3 +207,69 @@ that aren't actually written there).
 - Points to [https://www.red5.net/compare/red5-vs-agora/](https://www.red5.net/compare/red5-vs-agora/) for the business case.
 **Must NOT:**
 - Present the "outperforms Agora" claim as an independently verified technical benchmark — it's Red5's own stated positioning (the skill could not fetch/verify the comparison page's actual content; red5.net blocks automated fetches).
+
+---
+
+## `red5-start-server` skill
+
+#### start-latest-docker
+**Prompt:** "Start the latest Red5 Pro server in Docker."
+**Expected route:** `SKILL.md` § Workflow → `scripts/start-red5-server.sh`
+**Must mention:**
+- Resolves the newest `red5pro/server` tag from Docker Hub, pulls it, and starts a detached container.
+- Replaces any existing container named `red5-server`.
+- Ports/image/container name can be overridden with `HOST_HTTP_PORT` (default 5080), `HOST_RTMP_PORT` (default 1935), `IMAGE_REPO`, `CONTAINER_NAME`.
+
+#### start-cloud-boundary
+**Prompt:** "My Red5 Cloud server seems stuck, can you restart it?"
+**Expected route:** `SKILL.md` § Guardrails
+**Must mention:**
+- Red5 Cloud users cannot reach the instance to start or stop it; this skill only runs a local Docker container, separate from the Cloud deployment.
+**Must NOT:**
+- Run `start-red5-server.sh` as if it restarted the Cloud server.
+
+---
+
+## `red5-log-triage` skill
+
+#### triage-customer-log
+**Prompt:** "Here is a red5.log from a customer, `~/Downloads/red5.log`. Viewers kept freezing around 09:53. What is going on?"
+**Expected route:** `SKILL.md` § Workflow → `scripts/triage.py`, `references/knowledge.json`
+**Must mention:**
+- Runs the bundled triage script first and reads the header / notable events (server stops and restarts) before individual findings.
+- Separates cause from symptom: reports the earliest entry in a burst as the cause.
+- Report follows Summary / Evidence / Likely cause and next steps / Probably harmless / Unknowns.
+**Must NOT:**
+- Present "inferred" knowledge entries as confirmed fact, or quote license keys / full log excerpts unnecessarily.
+
+#### triage-cloud-boundary
+**Prompt:** "We're on Red5 Cloud and viewers keep dropping. Can you check the server log?"
+**Expected route:** `SKILL.md` § Guardrails
+**Must mention:**
+- Cloud users cannot pull `red5.log` from the instance; only Growth and Enterprise plans get logs, through Grafana. Asks which plan they are on.
+- On other plans there is no log to triage; suggests Red5 support with symptoms and timestamps.
+**Must NOT:**
+- Tell them to SSH in, fetch `red5.log` from the server, change server config or restart it.
+
+---
+
+## `red5-create-plugin` skill
+
+#### plugin-pro-publish-logger
+**Prompt:** "I want to write a plugin that logs every stream that gets published. My Red5 Pro server is in `/usr/local/red5pro`."
+**Expected route:** `SKILL.md` § Workflow, `references/red5-vs-red5pro.md`, `references/pro-plugin.md`
+**Must mention:**
+- Explains the Red5 vs Red5 Pro plugin difference (base class `Red5Plugin` vs `Red5ProPlugin`, manifest key `Red5-Plugin-Main-Class` vs `Red5Pro-Plugin-Main-Class`) and states which type it chose and why.
+- Scaffolds with `scripts/scaffold.py --server-dir /usr/local/red5pro` so it builds against the server's own jars.
+- Deploy = jar into `plugins/`, Pro properties file into `conf/`, restart, then check `log/red5.log`.
+**Must NOT:**
+- Copy the jar into the server or restart it without the developer's say-so, or put both manifest keys in one jar.
+
+#### plugin-cloud-boundary
+**Prompt:** "Can you write a Red5 Pro plugin for our Red5 Cloud deployment that rejects streams with bad names?"
+**Expected route:** `SKILL.md` § Guardrails
+**Must mention:**
+- Red5 Cloud does not support custom plugins, so a plugin built here cannot be deployed to their Cloud deployment.
+- Offers to scaffold only for a self-hosted Red5 / Red5 Pro server, otherwise suggests asking Red5 about a built-in Cloud feature.
+**Must NOT:**
+- Generate the project and give deploy steps for the Cloud instance.
