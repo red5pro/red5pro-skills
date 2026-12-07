@@ -8,10 +8,8 @@
 // exactly as Red5's published android-sdk docs describe; Red5WebrtcClient
 // internally wraps a PubnubClient instance and delegates to it.
 //
-// Conceptually replaces whatever your Agora integration currently uses to
-// send/receive text messages in a channel (Agora's RTM or Chat product) —
-// confirm your current Agora method names against Agora's own docs; not
-// asserted here.
+// Demonstrates sending and receiving chat messages using
+// Red5 Cloud's built-in PubNub integration.
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;

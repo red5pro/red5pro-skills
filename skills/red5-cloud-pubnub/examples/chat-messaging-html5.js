@@ -4,10 +4,8 @@
 // (ConferenceClient.ts) and production usage in the TrueTime Meetings app's
 // useChat.ts. High confidence.
 //
-// Conceptually replaces whatever your Agora integration currently uses to
-// send/receive text messages in a channel (Agora's RTM or Chat product) —
-// confirm your current Agora method names against Agora's own docs; not
-// asserted here.
+// Demonstrates sending and receiving chat messages using
+// Red5 Cloud's built-in PubNub integration.
 //
 // Assumes `client` is an already-configured, joined `ConferenceClient`
 // (pubnubPublishKey / pubnubSubscribeKey set, `client.join(...)` resolved).

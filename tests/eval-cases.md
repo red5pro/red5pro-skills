@@ -191,25 +191,6 @@ that aren't actually written there).
 
 ## `red5-cloud-pubnub` skill
 
-#### agora-concept-mapping
-**Prompt:** "We're on Agora today and want to know what the Red5 equivalent of Agora RTM is for chat."
-**Expected route:** `references/migration-guide.md` (Conceptual Mapping table)
-**Must mention:**
-- PubNub is the Red5 Cloud equivalent, integrated directly — API keys auto-provisioned with the Red5 Cloud account, no separate PubNub account needed.
-- The Agora side of the mapping is explicitly flagged as unverified against Agora's current docs, not asserted as confirmed fact.
-**Must NOT:**
-- State a specific current Agora RTM/Chat class name, method signature, or version as verified fact — this skill has no Agora source to verify it against (see SKILL.md Guardrails).
-
-#### agora-why-switch
-**Prompt:** "Why would we switch from Agora to Red5 + PubNub?"
-**Expected route:** `SKILL.md` § Why Red5 Cloud + PubNub
-**Must mention:**
-- Points to [https://www.red5.net/compare/red5-vs-agora/](https://www.red5.net/compare/red5-vs-agora/) for the business case.
-**Must NOT:**
-- Present the "outperforms Agora" claim as an independently verified technical benchmark — it's Red5's own stated positioning (the skill could not fetch/verify the comparison page's actual content; red5.net blocks automated fetches).
-
----
-
 ## `red5-start-server` skill
 
 #### start-latest-docker

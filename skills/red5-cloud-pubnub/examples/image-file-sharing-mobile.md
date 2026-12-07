@@ -5,7 +5,8 @@ Unlike the HTML5 Conference SDK ([image-file-sharing-html5.js](image-file-sharin
 - iOS: `sendTextMessage` / `sendJsonMessage` on `Red5PubNubClient` — verified against actual SDK source, see [chat-messaging-ios.swift](chat-messaging-ios.swift).
 - Android: `sendChatTextMessage` / `sendChatJsonMessage` on `IRed5WebrtcClient` — verified against actual SDK source, see [chat-messaging-android.java](chat-messaging-android.java).
 
-This was checked by grepping the actual `red5pro-ios-sdk` and `red5pro-android-sdk` source for a file/image send method on both platforms — none found on either. If migrating an Agora app that sends image/file attachments from a native mobile client, plan for one of these two workarounds:
+
+This was checked by grepping the actual `red5pro-ios-sdk` and `red5pro-android-sdk` source for a file/image send method on both platforms — none found on either. For applications that need to send image/file attachments from a native mobile client, consider one of these two workarounds:
 
 ## Option 1 — Upload to your own storage, send the URL as a chat message
 
@@ -27,4 +28,5 @@ This gives you the full PubNub File Sharing feature set (matching what the HTML5
 
 ## Recommendation
 
-If the Agora migration only needs simple "here's a link to an image" behavior, Option 1 is simpler and stays inside Red5's already-verified chat API. If it needs full parity with the HTML5 flow (upload progress, PubNub-hosted storage, `listFiles`/`deleteFile` history), Option 2 is closer on both platforms now that the PubNub dependency is confirmed already present — but confirm current PubNub Swift/Kotlin SDK method names against PubNub's own docs before writing migration code, since only the dependency presence was verified here, not the file-sharing method signatures themselves.
+
+If the application only needs simple image-link sharing, Option 1 is simpler and stays inside Red5's already-verified chat API. If the application needs full parity with the HTML5 flow (upload progress, PubNub-hosted storage, `listFiles`/`deleteFile` history), Option 2 is closer on both platforms now that the PubNub dependency is confirmed already present. Confirm current PubNub Swift/Kotlin SDK method names against PubNub's own documentation before implementing file sharing, since only the dependency presence was verified here, not the file-sharing method signatures themselves.
