@@ -1,6 +1,6 @@
 # Stream Manager 2.0
 
-Source: live docs at [https://www.red5.net/docs/red5-pro/users-guide/stream-manager-2.0/](https://www.red5.net/docs/red5-pro/users-guide/stream-manager-2.0/), [https://www.red5.net/docs/red5-pro/development/api/stream-manager-2.0/](https://www.red5.net/docs/red5-pro/development/api/stream-manager-2.0/)
+Source: live docs at [https://www.red5.net/docs/red5-pro/users-guide/stream-manager-2-0/](https://www.red5.net/docs/red5-pro/users-guide/stream-manager-2-0/), [https://www.red5.net/docs/red5-pro/development/api/stream-manager-2.0/](https://www.red5.net/docs/red5-pro/development/api/stream-manager-2.0/)
 
 The Stream Manager is Red5 Pro's streaming-architecture management and orchestration service. It automates creating/deleting Red5 Pro server instances and coordinates broadcasters/subscribers to the right server nodes. It is also the backbone of **Red5 Cloud** — see [../cloud/README.md](../cloud/README.md).
 

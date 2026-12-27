@@ -11,7 +11,7 @@ All Red5 client SDKs work against **both** a standalone Red5 Pro server (host/IP
 - **[ios-sdk.md](ios-sdk.md)** — Red5 iOS SDK: `Red5WebrtcClientBuilder`/`Red5WebrtcClient`; publish, subscribe, chat, conferencing, SwiftUI-compatible.
 - **[conference-sdk.md](conference-sdk.md)** — `red5pro-conference-sdk` (JS/npm): room-based multi-party conferencing client for web, with PubNub-powered chat/interactivity.
 - **[backend-sdk.md](backend-sdk.md)** — Node / Java / Go server SDKs for generating conference and chat tokens without exposing master credentials to clients.
-- **[core-sdk.md](core-sdk.md)** — Red5 Pro Core SDK: native C++ API for Linux/Windows/macOS clients (modular: r5core, r5common, r5device, r5ffmpeg, r5net, r5webrtc).
+- **[core-sdk.md](core-sdk.md)** — Discontinued Red5 Core SDK and alternatives for native desktop applications.
 
 ## Choosing a Route
 
@@ -20,7 +20,7 @@ All Red5 client SDKs work against **both** a standalone Red5 Pro server (host/IP
 - Native iOS/SwiftUI app → [ios-sdk.md](ios-sdk.md).
 - Multi-party video conferencing in the browser → [conference-sdk.md](conference-sdk.md) (or the conferencing sections of the Android/iOS SDKs for native apps).
 - Server needs to mint short-lived, role-scoped tokens for conference/chat access → [backend-sdk.md](backend-sdk.md).
-- Desktop/native (Linux/Windows/macOS) client outside a browser, or embedding Red5 connectivity into an existing C++ application → [core-sdk.md](core-sdk.md).
+- For native desktop applications, use a standards-based WebRTC library with WHIP and WHEP. See [Core SDK alternatives](core-sdk.md).
 
 ## Cross-Cutting Notes
 
