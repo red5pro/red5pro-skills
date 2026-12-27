@@ -1,0 +1,70 @@
+name: Monthly Red5 documentation audit
+on:
+  schedule:
+    - cron: '17 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: red5-docs-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Fetch production sitemap
+        run: |
+          mkdir -p "$RUNNER_TEMP/red5/current"
+          curl --fail --silent --show-error --location --proto '=https' \
+            --retry 3 --max-time 60 https://www.red5.net/docs/sitemap.xml \
+            -o "$RUNNER_TEMP/red5/sitemap.xml"
+      - name: Retrieve previous successful default-branch snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          last=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow monthly-docs-sync.yml \
+            --branch "$DEFAULT_BRANCH" --status success --limit 1 --json databaseId \
+            --jq '.[0].databaseId // empty')
+          if [[ -z "$last" ]]; then
+            echo 'First successful run will establish the baseline.'
+            exit 0
+          fi
+          available=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$last/artifacts" \
+            --jq '[.artifacts[] | select(.name=="red5-docs-audit" and .expired==false)] | length')
+          if [[ "$available" == 0 ]]; then
+            echo "::warning::Previous snapshot unavailable. This run will establish a fresh baseline."
+            exit 0
+          fi
+          gh run download "$last" --repo "$GITHUB_REPOSITORY" --name red5-docs-audit \
+            --dir "$RUNNER_TEMP/red5/previous"
+          test -s "$RUNNER_TEMP/red5/previous/snapshot.json"
+      - name: Audit references and compare snapshots
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/red5"
+          options=()
+          if [[ -f "$work/previous/snapshot.json" ]]; then
+            options+=(--baseline "$work/previous/snapshot.json")
+          fi
+          python3 scripts/sync-docs.py --sitemap-file "$work/sitemap.xml" \
+            --report "$work/current/docs-audit.md" --snapshot "$work/current/snapshot.json" \
+            --check-missing "${options[@]}"
+          cat "$work/current/docs-audit.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save report and snapshot
+        uses: actions/upload-artifact@v7
+        with:
+          name: red5-docs-audit
+          path: ${{ runner.temp }}/red5/current/
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true

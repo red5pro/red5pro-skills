@@ -7,7 +7,7 @@ description: >-
   Zixi, IP cameras, file sources), transcoding/ABR, server-side mixing (Brew
   Mixer), recording and VOD, stream authentication (Round Trip, JWT, Simple),
   clustering and autoscaling (Stream Manager 2.0), or client SDK integration
-  for Web, Android, iOS, native (Core SDK), conferencing (Conference SDK), or
+  for Web, Android, iOS, native desktop (WebRTC via WHIP/WHEP), conferencing (Conference SDK), or
   backend token generation (Node/Java/Go).
 metadata:
   author: red5
@@ -69,7 +69,7 @@ Ask at most one focused clarification when the route is still unclear.
 1. **This skill's reference files are the single source of truth**, derived directly from the official docs at [red5.net/docs](https://www.red5.net/docs/). Do not invent REST endpoints, SDK method names, class names, or configuration file paths — if a detail is not covered in the references, fetch the live page at [red5.net/docs](https://www.red5.net/docs/) (see Documentation Lookup below for how) before telling the user to check it themselves, rather than guessing.
 2. **SDK version awareness**: The Red5 Pro WebRTC SDK `15.0.0` is a full TypeScript rewrite; `WHIPClient`/`WHEPClient` are the current publisher/subscriber classes. The older WebSocket-based `RTCPublisher`/`RTCSubscriber` classes still work (`WHIPClient`/`WHEPClient` extend them) but should not be used in new code.
 3. **Cloud vs. standalone config differs mainly in one place**: client SDKs target either a direct server host/IP (standalone) or a Stream Manager host plus a node group (Red5 Cloud). Don't mix the two configuration styles in one client.
-4. **Licensing**: the native SDKs (Core SDK, Android SDK, iOS SDK) require a Red5 Pro SDK license key set at client-build time; publishing/subscribing will fail license validation without one.
+4. **Licensing**: The Android and iOS SDKs require a Red5 Pro SDK license key. Follow the platform-specific setup instructions.
 
 ## Documentation Lookup
 
